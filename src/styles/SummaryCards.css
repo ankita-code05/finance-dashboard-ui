@@ -1,0 +1,105 @@
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1100px) {
+  .cards-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .cards-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+}
+
+.summary-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.summary-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+}
+
+.card-balance::before { background: linear-gradient(90deg, var(--accent-gold), transparent); }
+.card-income::before { background: linear-gradient(90deg, var(--accent-green), transparent); }
+.card-expense::before { background: linear-gradient(90deg, var(--accent-red), transparent); }
+.card-savings::before { background: linear-gradient(90deg, var(--accent-blue), transparent); }
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.card-label {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.icon-gold { background: var(--accent-gold-dim); }
+.icon-green { background: var(--accent-green-dim); }
+.icon-red { background: var(--accent-red-dim); }
+.icon-blue { background: var(--accent-blue-dim); }
+
+.card-amount {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.card-amount.text-green { color: var(--accent-green); }
+.card-amount.text-red { color: var(--accent-red); }
+.card-amount.text-blue { color: var(--accent-blue); }
+.card-amount.text-gold { color: var(--accent-gold); }
+
+.card-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-trend {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.trend-up { background: var(--accent-green-dim); color: var(--accent-green); }
+.trend-down { background: var(--accent-red-dim); color: var(--accent-red); }
